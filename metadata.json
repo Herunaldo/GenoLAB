@@ -1,0 +1,6 @@
+{
+  "name": "GenoLab STEM — Pewarisan Sifat Kelas 9 SMP",
+  "description": "Multimedia Pembelajaran Interaktif berbasis STEM untuk materi Sistem Pewarisan Sifat IPA Kelas 9 SMP dengan simulasi DNA, laboratorium persilangan virtual, proyek pemuliaan tanaman, LKPD digital, dan kuis evaluasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
