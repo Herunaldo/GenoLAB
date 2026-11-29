@@ -11,9 +11,14 @@ import { QUIZ_QUESTIONS } from '../data/learningContent';
 interface QuizViewProps {
   bestScore: number | null;
   onCompleteQuiz: (scorePercent: number) => void;
+  onOpenDatabase: () => void;
 }
 
-export function QuizView({ bestScore, onCompleteQuiz }: QuizViewProps) {
+export function QuizView({
+  bestScore,
+  onCompleteQuiz,
+  onOpenDatabase,
+}: QuizViewProps) {
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [checkedQuestions, setCheckedQuestions] = useState<Record<string, boolean>>({});
@@ -93,14 +98,24 @@ export function QuizView({ bestScore, onCompleteQuiz }: QuizViewProps) {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
-            >
-              <RotateCcw className="h-4 w-4" />
-              <span>Ulangi Kuis Evaluasi</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onOpenDatabase}
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20"
+              >
+                <span>Simpan Nilai ke Google Sheets</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleRestart}
+                className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+              >
+                <RotateCcw className="h-4 w-4" />
+                <span>Ulangi Kuis Evaluasi</span>
+              </button>
+            </div>
           </div>
 
           <div className="mt-6 space-y-3">

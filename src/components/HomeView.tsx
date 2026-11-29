@@ -9,6 +9,7 @@ interface HomeViewProps {
   savedRecordsCount: number;
   missionCompleted: boolean;
   bestQuizScore: number | null;
+  sheetsConnected: boolean;
 }
 
 const STEM_PILLARS = [
@@ -45,6 +46,7 @@ export function HomeView({
   savedRecordsCount,
   missionCompleted,
   bestQuizScore,
+  sheetsConnected,
 }: HomeViewProps) {
   return (
     <main className="mx-auto max-w-[1440px] px-6 py-10 lg:px-10 lg:py-12">
@@ -79,6 +81,13 @@ export function HomeView({
                 className="inline-flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#111827] px-5 py-3 text-sm font-medium text-slate-200 transition-colors duration-150 hover:border-slate-600 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
               >
                 <span>Pelajari Materi Genetik</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('database')}
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300 transition-colors duration-150 hover:border-emerald-400 hover:text-emerald-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <span>{sheetsConnected ? 'Database Sheets Terhubung' : 'Hubungkan Database Sheets'}</span>
               </button>
             </div>
           </div>

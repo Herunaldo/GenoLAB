@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { User } from 'firebase/auth';
 import { GeneticMaterialView } from './components/GeneticMaterialView';
 import { HomeView } from './components/HomeView';
 import { Navbar } from './components/Navbar';
 import { QuizView } from './components/QuizView';
+import { SheetsDatabaseView } from './components/SheetsDatabaseView';
 import { StemProjectLkpdView } from './components/StemProjectLkpdView';
 import { VirtualLabView } from './components/VirtualLabView';
 import { BIO_HIERARCHY_NODES } from './data/learningContent';
+import { googleSignIn, initAuth, logout } from './services/googleAuth';
 import {
   AppView,
   LkpdData,
@@ -84,6 +87,28 @@ export default function App() {
     loadPersistedState()
   );
 
+  // Google Workspace Auth state (access token held strictly in memory)
+  const [user, setUser] = useState<User | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [selectedSpreadsheetId, setSelectedSpreadsheetId] =
+    useState<string>('');
+
+  useEffect(() => {
+    const unsubscribe = initAuth(
+      (authedUser, token) => {
+        setUser(authedUser);
+        setAccessToken(token);
+      },
+      () => {
+        setUser(null);
+        setAccessToken(null);
+      }
+    );
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
@@ -91,6 +116,33 @@ export default function App() {
       // Ignore storage quota errors in restricted environments
     }
   }, [persisted]);
+
+  const handleGoogleSignIn = async () => {
+    setIsLoggingIn(true);
+    setAuthError(null);
+    try {
+      const result = await googleSignIn();
+      if (result) {
+        setUser(result.user);
+        setAccessToken(result.accessToken);
+      }
+    } catch (err) {
+      setAuthError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal masuk dengan akun Google. Pastikan pop-up diizinkan.'
+      );
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  const handleGoogleSignOut = async () => {
+    await logout();
+    setUser(null);
+    setAccessToken(null);
+    setSelectedSpreadsheetId('');
+  };
 
   const handleNavigate = (view: AppView) => {
     setActiveView(view);
@@ -150,6 +202,7 @@ export default function App() {
             savedRecordsCount={persisted.lkpd.records.length}
             missionCompleted={persisted.mission.completed}
             bestQuizScore={persisted.bestQuizScore}
+            sheetsConnected={Boolean(accessToken)}
           />
         )}
 
@@ -177,6 +230,7 @@ export default function App() {
             }
             onSaveRecord={handleSaveRecord}
             onRemoveRecord={handleRemoveRecord}
+            onOpenDatabase={() => handleNavigate('database')}
           />
         )}
 
@@ -192,6 +246,28 @@ export default function App() {
                     : Math.max(prev.bestQuizScore, score),
               }))
             }
+            onOpenDatabase={() => handleNavigate('database')}
+          />
+        )}
+
+        {activeView === 'database' && (
+          <SheetsDatabaseView
+            user={user}
+            accessToken={accessToken}
+            authError={authError}
+            isLoggingIn={isLoggingIn}
+            onSignIn={handleGoogleSignIn}
+            onSignOut={handleGoogleSignOut}
+            lkpd={persisted.lkpd}
+            onUpdateLkpd={(next) =>
+              setPersisted((prev) => ({ ...prev, lkpd: next }))
+            }
+            exploredNodesCount={persisted.exploredNodes.length}
+            totalNodesCount={BIO_HIERARCHY_NODES.length}
+            mission={persisted.mission}
+            bestQuizScore={persisted.bestQuizScore}
+            selectedSpreadsheetId={selectedSpreadsheetId}
+            onSelectSpreadsheetId={setSelectedSpreadsheetId}
           />
         )}
       </div>

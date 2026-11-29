@@ -1,4 +1,4 @@
-export type AppView = 'home' | 'material' | 'lab' | 'stem-lkpd' | 'quiz';
+export type AppView = 'home' | 'material' | 'lab' | 'stem-lkpd' | 'quiz' | 'database';
 
 export type CrossingMode =
   | 'mendel-mono-full'
@@ -114,3 +114,25 @@ export interface QuizQuestion {
   correctIndex: number;
   explanation: string;
 }
+
+export interface SpreadsheetFile {
+  id: string;
+  name: string;
+  modifiedTime?: string;
+  webViewLink?: string;
+}
+
+export interface SheetTabInfo {
+  sheetId: number;
+  title: string;
+  rowCount: number;
+  columnCount: number;
+}
+
+export interface SpreadsheetMetadata {
+  spreadsheetId: string;
+  title: string;
+  spreadsheetUrl?: string;
+  sheets: SheetTabInfo[];
+}
+

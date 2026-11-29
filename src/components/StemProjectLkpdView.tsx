@@ -26,6 +26,7 @@ interface StemProjectLkpdViewProps {
   onUpdateLkpd: (next: LkpdData) => void;
   onSaveRecord: (record: SavedLabRecord) => void;
   onRemoveRecord: (id: string) => void;
+  onOpenDatabase: () => void;
 }
 
 export function StemProjectLkpdView({
@@ -35,6 +36,7 @@ export function StemProjectLkpdView({
   onUpdateLkpd,
   onSaveRecord,
   onRemoveRecord,
+  onOpenDatabase,
 }: StemProjectLkpdViewProps) {
   const [subTab, setSubTab] = useState<'mission' | 'lkpd'>('mission');
   const [mathAnswerInput, setMathAnswerInput] = useState<string>('');
@@ -548,14 +550,24 @@ export function StemProjectLkpdView({
                 Seluruh isian tersimpan otomatis di peramban dan dapat dicetak sebagai dokumen PDF.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 whitespace-nowrap"
-            >
-              <Printer className="h-4 w-4" />
-              <span>Cetak / Simpan PDF</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenDatabase}
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap"
+              >
+                <span>Simpan ke Google Sheets</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 whitespace-nowrap"
+              >
+                <Printer className="h-4 w-4" />
+                <span>Cetak / Simpan PDF</span>
+              </button>
+            </div>
           </div>
 
           <div className="print-only-panel rounded-xl border border-[#1E293B] bg-[#0B0E17] p-6 space-y-8">

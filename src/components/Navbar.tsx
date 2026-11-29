@@ -8,11 +8,11 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
-  { id: 'home', label: 'Beranda' },
   { id: 'material', label: 'Materi Genetik' },
   { id: 'lab', label: 'Lab Persilangan' },
-  { id: 'stem-lkpd', label: 'Proyek STEM & LKPD' },
+  { id: 'stem-lkpd', label: 'Proyek & LKPD' },
   { id: 'quiz', label: 'Kuis Evaluasi' },
+  { id: 'database', label: 'Database Siswa' },
 ];
 
 export function Navbar({ activeView, onNavigate }: NavbarProps) {
